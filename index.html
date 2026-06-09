@@ -114,10 +114,10 @@
   .tiles{display:grid;grid-template-columns:1fr;gap:1.4rem;}
   .tile{
     background:var(--card);border:1px solid var(--rule);border-radius:14px;
-    padding:clamp(1.4rem,2.5vw,1.9rem);
     transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s;
-    position:relative;display:flex;flex-direction:column;
+    position:relative;display:grid;grid-template-columns:1fr auto;overflow:hidden;
   }
+  .tile-main{display:flex;flex-direction:column;padding:clamp(1.4rem,2.5vw,1.9rem);}
   .tile-header{display:flex;align-items:center;gap:.85rem;margin-bottom:.4rem;}
   .tile-logo{height:38px;width:auto;max-width:110px;object-fit:contain;flex-shrink:0;opacity:.9;}
   .tile:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 14px 34px -18px rgba(121,134,255,.45);}
@@ -126,8 +126,8 @@
   .tile-co .badge{width:.5rem;height:.5rem;border-radius:50%;background:var(--accent);display:inline-block;}
   .tile-dates{font-family:var(--mono);font-size:.78rem;color:var(--ink-faint);margin-top:.1rem;}
   .tile-desc{margin:1.1rem 0 1.3rem;font-size:1rem;line-height:1.58;color:var(--ink-soft);}
-  .tile-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto;padding-top:1.3rem;}
-  .tile-tags span{font-family:var(--mono);font-size:.72rem;color:var(--ink-soft);border:1px solid var(--rule);border-radius:6px;padding:.22rem .5rem;}
+  .tile-tags{display:flex;flex-direction:column;gap:.38rem;border-left:1px solid var(--rule);padding:clamp(1.4rem,2.5vw,1.9rem) clamp(1.1rem,1.5vw,1.4rem);min-width:110px;}
+  .tile-tags span{font-family:var(--mono);font-size:.72rem;color:var(--ink-soft);border:1px solid var(--rule);border-radius:6px;padding:.22rem .5rem;white-space:nowrap;}
   .fillin{color:var(--accent);background:var(--accent-soft);border-radius:5px;padding:0 .35rem;}
 
   .tile-bullets{margin:1.1rem 0 1.3rem;padding:0;list-style:none;font-size:.97rem;line-height:1.55;color:var(--ink-soft);}
@@ -137,8 +137,13 @@
   .tile-bullets li.philosophy .ph{font-style:normal;color:var(--accent-deep);font-weight:600;}
 
   /* ---------- project cards ---------- */
-  .proj-card{background:var(--card);border:1px solid var(--rule);border-radius:14px;margin-bottom:1.4rem;overflow:hidden;}
+  .proj-card{background:var(--card);border:1px solid var(--rule);border-radius:14px;margin-bottom:1.4rem;overflow:hidden;display:grid;grid-template-columns:1fr 148px;}
+  .proj-main{display:flex;flex-direction:column;}
+  .proj-sidebar{border-left:1px solid var(--rule);padding:clamp(1.6rem,2.8vw,2.2rem) 1.1rem;display:flex;flex-direction:column;gap:.38rem;}
+  .proj-sidebar .proj-stack{flex-direction:column;}
+  .proj-sidebar .proj-stack span{font-size:.7rem;}
   .proj-card.featured{border-color:rgba(121,134,255,.35);}
+  .proj-card.featured .proj-sidebar{background:rgba(30,36,80,.22);}
   .proj-header{padding:clamp(1.6rem,2.8vw,2.2rem) clamp(1.8rem,3vw,2.4rem);border-bottom:1px solid var(--rule);}
   .proj-card.featured .proj-header{background:linear-gradient(155deg,#1e2450 0%,#191e47 55%,var(--card) 100%);}
   .proj-idx-row{display:flex;align-items:center;gap:.75rem;margin-bottom:.9rem;font-family:var(--mono);font-size:.82rem;color:var(--accent);}
@@ -199,6 +204,10 @@
 
   /* ---------- responsive ---------- */
   @media (max-width:720px){
+    .tile{grid-template-columns:1fr;}
+    .tile-tags{border-left:none;border-top:1px solid var(--rule);}
+    .proj-card{grid-template-columns:1fr;}
+    .proj-sidebar{border-left:none;border-top:1px solid var(--rule);}
     .proj-content{grid-template-columns:1fr;}
     .tech-grid{grid-template-columns:repeat(2,1fr);}
     .hero .tagline{max-width:none;}
@@ -292,41 +301,57 @@
       <div class="tiles">
 
         <article class="tile reveal">
-          <div class="tile-header">
-            <img src="img/discovery-education.png.jpg" alt="Discovery Education" class="tile-logo">
-            <div class="tile-co">Discovery Education</div>
+          <div class="tile-main">
+            <div class="tile-header">
+              <img src="img/discovery-education.png.jpg" alt="Discovery Education" class="tile-logo">
+              <div class="tile-co">Discovery Education</div>
+            </div>
+            <div class="tile-role">Data Analytics Engineer</div>
+            <div class="tile-dates">Feb 2022 - Apr 2026</div>
+            <ul class="tile-bullets">
+              <li>Owned the CEP analytics layer end to end, the data infrastructure behind 35+ partner organizations</li>
+              <li>Folded messy, multi-source data into governed Snowflake datasets where partner renewal and revenue decisions depended on accuracy</li>
+              <li>Built and maintained dbt models across staging, intermediate, and mart layers with full test coverage</li>
+              <li>Ran data quality monitoring, alerting, and a partner request queue that caught issues before they reached clients</li>
+              <li>Contributed to the company's first Conversational Analytics data agent in Looker</li>
+              <li class="philosophy"><span class="ph">Philosophy:</span> model it once, govern it well, let the data speak for itself</li>
+            </ul>
           </div>
-          <div class="tile-role">Data Analytics Engineer</div>
-          <div class="tile-dates">Feb 2022 - Apr 2026</div>
-          <ul class="tile-bullets">
-            <li>Owned the CEP analytics layer end to end, the data infrastructure behind 35+ partner organizations</li>
-            <li>Folded messy, multi-source data into governed Snowflake datasets where partner renewal and revenue decisions depended on accuracy</li>
-            <li>Built and maintained dbt models across staging, intermediate, and mart layers with full test coverage</li>
-            <li>Ran data quality monitoring, alerting, and a partner request queue that caught issues before they reached clients</li>
-            <li>Contributed to the company's first Conversational Analytics data agent in Looker</li>
-            <li class="philosophy"><span class="ph">Philosophy:</span> model it once, govern it well, let the data speak for itself</li>
-          </ul>
           <div class="tile-tags">
-            <span>dbt</span><span>dbt Cloud</span><span>Snowflake</span><span>LookML</span><span>Looker</span><span>Segment</span><span>Salesforce</span><span>Data quality</span>
+            <span>dbt</span>
+            <span>dbt Cloud</span>
+            <span>Snowflake</span>
+            <span>LookML</span>
+            <span>Looker</span>
+            <span>Segment</span>
+            <span>Salesforce</span>
+            <span>Data quality</span>
           </div>
         </article>
 
         <article class="tile reveal">
-          <div class="tile-header">
-            <img src="img/silverback-strategies.png.png" alt="Silverback Strategies" class="tile-logo">
-            <div class="tile-co">Silverback Strategies</div>
+          <div class="tile-main">
+            <div class="tile-header">
+              <img src="img/silverback-strategies.png.png" alt="Silverback Strategies" class="tile-logo">
+              <div class="tile-co">Silverback Strategies</div>
+            </div>
+            <div class="tile-role">Analytics Account Manager</div>
+            <div class="tile-dates">Aug 2019 - Feb 2022</div>
+            <ul class="tile-bullets">
+              <li>Built ELT pipelines in Dataform + BigQuery tying marketing spend to Salesforce CRM</li>
+              <li>Designed end-to-end event tracking from web behavior through paid and organic attribution</li>
+              <li>Owned client-facing dashboards and attribution models across digital marketing accounts</li>
+              <li>Turned scattered agency data into reusable, BI-ready datasets</li>
+              <li class="philosophy"><span class="ph">Philosophy:</span> connect every campaign back to pipeline, not just clicks</li>
+            </ul>
           </div>
-          <div class="tile-role">Analytics Account Manager</div>
-          <div class="tile-dates">Aug 2019 - Feb 2022</div>
-          <ul class="tile-bullets">
-            <li>Built ELT pipelines in Dataform + BigQuery tying marketing spend to Salesforce CRM</li>
-            <li>Designed end-to-end event tracking from web behavior through paid and organic attribution</li>
-            <li>Owned client-facing dashboards and attribution models across digital marketing accounts</li>
-            <li>Turned scattered agency data into reusable, BI-ready datasets</li>
-            <li class="philosophy"><span class="ph">Philosophy:</span> connect every campaign back to pipeline, not just clicks</li>
-          </ul>
           <div class="tile-tags">
-            <span>BigQuery</span><span>Dataform</span><span>ELT</span><span>Salesforce</span><span>Google Analytics</span><span>Attribution</span>
+            <span>BigQuery</span>
+            <span>Dataform</span>
+            <span>ELT</span>
+            <span>Salesforce</span>
+            <span>Google Analytics</span>
+            <span>Attribution</span>
           </div>
         </article>
 
@@ -339,76 +364,97 @@
 
       <!-- Project 01 -->
       <article class="proj-card featured reveal">
-        <div class="proj-header">
-          <div class="proj-idx-row">Case Study 01 <span class="proj-status">In progress &middot; open-sourcing soon</span></div>
-          <h3 class="proj-title">Job-Market Intelligence</h3>
-          <p class="proj-tagline">A streaming pipeline that turns scattered job postings into a clean market view.</p>
+        <div class="proj-main">
+          <div class="proj-header">
+            <div class="proj-idx-row">Case Study 01 <span class="proj-status">In progress &middot; open-sourcing soon</span></div>
+            <h3 class="proj-title">Job-Market Intelligence</h3>
+            <p class="proj-tagline">A streaming pipeline that turns scattered job postings into a clean market view.</p>
+          </div>
+          <div class="proj-content">
+            <div class="proj-brief">
+              <div class="proj-label">Brief</div>
+              <p>Regular job boards give you a shallow feed off a few filters. I wanted real, per-posting insight in one place: a normalized salary lifted out of messy text, the tools a role actually leans on, how long it has been open, and how closely it fits a given background.</p>
+            </div>
+            <div>
+              <div class="proj-label">Build</div>
+              <ul class="proj-build-bullets">
+                <li>Postings stream from Adzuna, USAJobs, and ATS APIs (Greenhouse, Lever, Ashby) via Redpanda &rarr; dlt &rarr; Snowflake</li>
+                <li>dbt handles entity resolution, posting-lifecycle tracking, and tested mart layers</li>
+                <li>Claude extracts skills and salary, scores fit, generates a daily digest, and handles NL to SQL</li>
+                <li>scikit-learn model predicts ghost jobs and time-to-close from the pipeline's own lifecycle labels</li>
+                <li>Serves a public Evidence.dev market report and Streamlit app, orchestrated by Dagster</li>
+                <li>Open-sourcing for other Analytics and Data Engineers to use for their own search</li>
+              </ul>
+            </div>
+          </div>
+          <div class="proj-stats">
+            <div class="proj-stat"><span class="fig">5+</span><span class="cap">live job sources</span></div>
+            <div class="proj-stat"><span class="fig">Redpanda</span><span class="cap">streaming ingest</span></div>
+            <div class="proj-stat"><span class="fig">Claude</span><span class="cap">extract + score</span></div>
+            <div class="proj-stat"><span class="fig">scikit-learn</span><span class="cap">ghost-job model</span></div>
+          </div>
+          <div class="proj-actions">
+            <a href="https://github.com/drim1561/job-market-intel" target="_blank" rel="noopener" class="btn-primary">View Repo &rarr;</a>
+            <a href="#" class="btn-muted">Write-up soon</a>
+          </div>
+        </div>
+        <div class="proj-sidebar">
           <div class="proj-stack">
-            <span>Personal / OSS</span><span>Python</span><span>Snowflake</span><span>dbt</span><span>Dagster</span><span>Redpanda</span><span>dlt</span><span>Claude API</span><span>scikit-learn</span><span>Streamlit</span>
+            <span>Personal / OSS</span>
+            <span>Python</span>
+            <span>Snowflake</span>
+            <span>dbt</span>
+            <span>Dagster</span>
+            <span>Redpanda</span>
+            <span>dlt</span>
+            <span>Claude API</span>
+            <span>scikit-learn</span>
+            <span>Streamlit</span>
           </div>
-        </div>
-        <div class="proj-content">
-          <div class="proj-brief">
-            <div class="proj-label">Brief</div>
-            <p>Regular job boards give you a shallow feed off a few filters. I wanted real, per-posting insight in one place: a normalized salary lifted out of messy text, the tools a role actually leans on, how long it has been open, and how closely it fits a given background.</p>
-          </div>
-          <div>
-            <div class="proj-label">Build</div>
-            <ul class="proj-build-bullets">
-              <li>Postings stream from Adzuna, USAJobs, and ATS APIs (Greenhouse, Lever, Ashby) via Redpanda &rarr; dlt &rarr; Snowflake</li>
-              <li>dbt handles entity resolution, posting-lifecycle tracking, and tested mart layers</li>
-              <li>Claude extracts skills and salary, scores fit, generates a daily digest, and handles NL to SQL</li>
-              <li>scikit-learn model predicts ghost jobs and time-to-close from the pipeline's own lifecycle labels</li>
-              <li>Serves a public Evidence.dev market report and Streamlit app, orchestrated by Dagster</li>
-              <li>Open-sourcing for other Analytics and Data Engineers to use for their own search</li>
-            </ul>
-          </div>
-        </div>
-        <div class="proj-stats">
-          <div class="proj-stat"><span class="fig">5+</span><span class="cap">live job sources</span></div>
-          <div class="proj-stat"><span class="fig">Redpanda</span><span class="cap">streaming ingest</span></div>
-          <div class="proj-stat"><span class="fig">Claude</span><span class="cap">extract + score</span></div>
-          <div class="proj-stat"><span class="fig">scikit-learn</span><span class="cap">ghost-job model</span></div>
-        </div>
-        <div class="proj-actions">
-          <a href="https://github.com/drim1561/job-market-intel" target="_blank" rel="noopener" class="btn-primary">View Repo &rarr;</a>
-          <a href="#" class="btn-muted">Write-up soon</a>
         </div>
       </article>
 
       <!-- Project 02 -->
       <article class="proj-card reveal">
-        <div class="proj-header">
-          <div class="proj-idx-row">Case Study 02</div>
-          <h3 class="proj-title">Customer Health Score</h3>
-          <p class="proj-tagline">A 0 to 100 account health score, built end to end in dbt and Snowflake.</p>
+        <div class="proj-main">
+          <div class="proj-header">
+            <div class="proj-idx-row">Case Study 02</div>
+            <h3 class="proj-title">Customer Health Score</h3>
+            <p class="proj-tagline">A 0 to 100 account health score, built end to end in dbt and Snowflake.</p>
+          </div>
+          <div class="proj-content">
+            <div class="proj-brief">
+              <div class="proj-label">Brief</div>
+              <p>Turn raw product and account activity into a single, trustworthy score that surfaces which accounts are quietly at risk, instead of a flat threshold that treats every account the same.</p>
+            </div>
+            <div>
+              <div class="proj-label">Build</div>
+              <ul class="proj-build-bullets">
+                <li>10-model dbt project across staging, intermediate, and mart layers</li>
+                <li>Five-component weighted score with peer-relative benchmarking using window functions</li>
+                <li>Staging layer resolves messy source data: duplicate submissions and out-of-range values</li>
+                <li>dbt Cloud CI/CD runs SQL linting and a full build on every pull request</li>
+              </ul>
+            </div>
+          </div>
+          <div class="proj-stats">
+            <div class="proj-stat"><span class="fig">10</span><span class="cap">dbt models</span></div>
+            <div class="proj-stat"><span class="fig">324</span><span class="cap">accounts scored</span></div>
+            <div class="proj-stat"><span class="fig">0&ndash;100</span><span class="cap">score range</span></div>
+            <div class="proj-stat"><span class="fig">5</span><span class="cap">weighted parts</span></div>
+          </div>
+          <div class="proj-actions">
+            <a href="https://github.com/drim1561/customer-health-score" target="_blank" rel="noopener" class="btn-primary">View Repo &rarr;</a>
+          </div>
+        </div>
+        <div class="proj-sidebar">
           <div class="proj-stack">
-            <span>Solo build</span><span>dbt</span><span>Snowflake</span><span>Window functions</span><span>CI/CD</span>
+            <span>Solo build</span>
+            <span>dbt</span>
+            <span>Snowflake</span>
+            <span>Window functions</span>
+            <span>CI/CD</span>
           </div>
-        </div>
-        <div class="proj-content">
-          <div class="proj-brief">
-            <div class="proj-label">Brief</div>
-            <p>Turn raw product and account activity into a single, trustworthy score that surfaces which accounts are quietly at risk, instead of a flat threshold that treats every account the same.</p>
-          </div>
-          <div>
-            <div class="proj-label">Build</div>
-            <ul class="proj-build-bullets">
-              <li>10-model dbt project across staging, intermediate, and mart layers</li>
-              <li>Five-component weighted score with peer-relative benchmarking using window functions</li>
-              <li>Staging layer resolves messy source data: duplicate submissions and out-of-range values</li>
-              <li>dbt Cloud CI/CD runs SQL linting and a full build on every pull request</li>
-            </ul>
-          </div>
-        </div>
-        <div class="proj-stats">
-          <div class="proj-stat"><span class="fig">10</span><span class="cap">dbt models</span></div>
-          <div class="proj-stat"><span class="fig">324</span><span class="cap">accounts scored</span></div>
-          <div class="proj-stat"><span class="fig">0&ndash;100</span><span class="cap">score range</span></div>
-          <div class="proj-stat"><span class="fig">5</span><span class="cap">weighted parts</span></div>
-        </div>
-        <div class="proj-actions">
-          <a href="https://github.com/drim1561/customer-health-score" target="_blank" rel="noopener" class="btn-primary">View Repo &rarr;</a>
         </div>
       </article>
     </section>
