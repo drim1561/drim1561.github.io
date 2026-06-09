@@ -11,15 +11,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#f3f3ef;
-    --card:#fbfbf8;
-    --ink:#18181d;
-    --ink-soft:#56565f;
-    --ink-faint:#8d8d97;
-    --rule:#dcdcd4;
-    --accent:#2c46e0;
-    --accent-deep:#1c31b4;
-    --accent-soft:#e7eafb;
+    --paper:#0f0f14;
+    --card:#18181f;
+    --ink:#eceae6;
+    --ink-soft:#9898a8;
+    --ink-faint:#5c5c6c;
+    --rule:#262632;
+    --accent:#7986ff;
+    --accent-deep:#b0bcff;
+    --accent-soft:#1e2462;
     --display:"Bricolage Grotesque",Georgia,serif;
     --body:"Hanken Grotesk",system-ui,sans-serif;
     --mono:"IBM Plex Mono",ui-monospace,monospace;
@@ -44,7 +44,7 @@
   /* faint paper grain */
   body::before{
     content:"";position:fixed;inset:0;pointer-events:none;z-index:9;
-    opacity:.028;mix-blend-mode:multiply;
+    opacity:.045;mix-blend-mode:screen;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
@@ -63,9 +63,9 @@
   .masthead .dot{color:var(--accent);}
 
   /* ---------- hero ---------- */
-  .hero{padding:clamp(3rem,8vw,6.5rem) 0 clamp(2.4rem,5vw,3.8rem);position:relative;}
+  .hero{padding:clamp(2rem,5vw,4rem) 0 clamp(2rem,4vw,3rem);position:relative;}
   .kicker{
-    font-family:var(--mono);font-size:.86rem;color:var(--accent);margin:0 0 1rem;
+    font-family:var(--mono);font-size:.86rem;color:var(--accent);margin:0 0 .7rem;
     display:flex;align-items:center;gap:.6rem;
   }
   .kicker::before{content:"";width:1.6rem;height:1px;background:var(--accent);}
@@ -73,13 +73,21 @@
     font-family:var(--display);font-weight:700;
     font-size:clamp(3rem,9vw,6rem);line-height:.98;letter-spacing:-.03em;margin:0;
   }
+  .hero-meta{margin:.75rem 0 0;display:flex;align-items:center;gap:.75rem;}
+  .otw-pill{
+    display:inline-flex;align-items:center;gap:.4rem;
+    font-family:var(--mono);font-size:.76rem;letter-spacing:.01em;
+    color:var(--accent-deep);background:var(--accent-soft);
+    border:1px solid rgba(121,134,255,.4);border-radius:999px;padding:.22rem .85rem;
+  }
+  .otw-pill::before{content:"";width:.48rem;height:.48rem;border-radius:50%;background:var(--accent);flex-shrink:0;}
   .hero .tagline{
     font-size:clamp(1.2rem,1rem + 1vw,1.7rem);
     line-height:1.4;font-weight:400;color:var(--ink-soft);
-    max-width:30ch;margin:1.6rem 0 0;
+    max-width:30ch;margin:.8rem 0 0;
   }
   .hero .tagline b{color:var(--ink);font-weight:600;}
-  .links{margin-top:2.2rem;display:flex;flex-wrap:wrap;gap:.7rem 1.6rem;font-family:var(--mono);font-size:.9rem;}
+  .links{margin-top:.65rem;display:flex;flex-wrap:wrap;gap:.7rem 1.6rem;font-family:var(--mono);font-size:.9rem;}
   .links a{
     text-decoration:none;color:var(--ink);position:relative;padding:.1rem 0;
   }
@@ -92,14 +100,6 @@
   .links a:hover::after{transform:scaleX(1);}
   .links a .mk{color:var(--accent);}
 
-  .stack{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.45rem;}
-  .stack span{
-    font-family:var(--mono);font-size:.76rem;
-    border:1px solid var(--rule);padding:.32rem .65rem;border-radius:7px;
-    color:var(--ink-soft);background:var(--card);
-  }
-  .stack span.k{color:var(--accent-deep);border-color:#c4ccf6;background:var(--accent-soft);}
-
   /* ---------- section frame ---------- */
   section.block{padding:clamp(2.6rem,6vw,4.6rem) 0;border-top:1px solid var(--rule);}
   .sec-head{display:flex;align-items:center;gap:1rem;margin-bottom:2.2rem;}
@@ -111,72 +111,68 @@
   .sec-head .ln{flex:1;height:1px;background:var(--rule);}
 
   /* ---------- experience tiles ---------- */
-  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.1rem;}
+  .tiles{display:grid;grid-template-columns:1fr;gap:1.4rem;}
   .tile{
     background:var(--card);border:1px solid var(--rule);border-radius:14px;
     padding:clamp(1.4rem,2.5vw,1.9rem);
     transition:transform .3s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s;
-    position:relative;
+    position:relative;display:flex;flex-direction:column;
   }
-  .tile:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 14px 34px -18px rgba(44,70,224,.4);}
-  .tile-role{font-family:var(--display);font-weight:600;font-size:clamp(1.25rem,1rem + .9vw,1.5rem);letter-spacing:-.015em;line-height:1.12;}
-  .tile-co{display:flex;align-items:center;gap:.5rem;margin-top:.35rem;color:var(--accent-deep);font-weight:600;font-size:1.02rem;}
+  .tile-header{display:flex;align-items:center;gap:.85rem;margin-bottom:.4rem;}
+  .tile-logo{height:38px;width:auto;max-width:110px;object-fit:contain;flex-shrink:0;opacity:.9;}
+  .tile:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:0 14px 34px -18px rgba(121,134,255,.45);}
+  .tile-co{font-family:var(--display);font-weight:700;font-size:clamp(1.2rem,1rem + .8vw,1.45rem);letter-spacing:-.015em;line-height:1.12;color:var(--ink);}
+  .tile-role{font-family:var(--body);font-weight:600;font-size:1rem;color:var(--accent-deep);margin-top:.2rem;}
   .tile-co .badge{width:.5rem;height:.5rem;border-radius:50%;background:var(--accent);display:inline-block;}
-  .tile-dates{font-family:var(--mono);font-size:.78rem;color:var(--ink-faint);margin-top:.5rem;}
+  .tile-dates{font-family:var(--mono);font-size:.78rem;color:var(--ink-faint);margin-top:.1rem;}
   .tile-desc{margin:1.1rem 0 1.3rem;font-size:1rem;line-height:1.58;color:var(--ink-soft);}
-  .tile-tags{display:flex;flex-wrap:wrap;gap:.4rem;}
+  .tile-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto;padding-top:1.3rem;}
   .tile-tags span{font-family:var(--mono);font-size:.72rem;color:var(--ink-soft);border:1px solid var(--rule);border-radius:6px;padding:.22rem .5rem;}
   .fillin{color:var(--accent);background:var(--accent-soft);border-radius:5px;padding:0 .35rem;}
 
-  /* ---------- selected work entries ---------- */
-  .entry{
-    display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
-    gap:clamp(1.4rem,4vw,3.6rem);
-    padding:clamp(2rem,4vw,3rem) 0;border-top:1px solid var(--rule);
-  }
-  .entry:first-of-type{border-top:none;padding-top:.4rem;}
-  .entry .idx{font-family:var(--mono);font-size:.82rem;color:var(--accent);margin-bottom:1rem;}
-  .entry .status{
-    display:inline-block;margin-left:.6rem;color:var(--accent-deep);background:var(--accent-soft);
-    border-radius:999px;padding:.1rem .6rem;font-size:.68rem;
-  }
-  .entry h3{
-    font-family:var(--display);font-weight:700;font-size:clamp(1.8rem,1.2rem + 2vw,2.7rem);
-    line-height:1.02;letter-spacing:-.025em;margin:0 0 1rem;
-  }
-  .entry .tagline{font-style:italic;color:var(--ink-soft);font-size:clamp(1.05rem,.95rem + .4vw,1.22rem);margin:0 0 1.5rem;max-width:36ch;}
-  .meta-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1.3rem;}
-  .meta-tags span{font-family:var(--mono);font-size:.72rem;color:var(--ink-soft);border:1px solid var(--rule);border-radius:6px;padding:.22rem .5rem;}
+  .tile-bullets{margin:1.1rem 0 1.3rem;padding:0;list-style:none;font-size:.97rem;line-height:1.55;color:var(--ink-soft);}
+  .tile-bullets li{padding-left:1.1rem;position:relative;margin-bottom:.42rem;}
+  .tile-bullets li::before{content:"·";position:absolute;left:0;color:var(--accent);font-weight:700;font-size:1.1rem;line-height:1.4;}
+  .tile-bullets li.philosophy{margin-top:.8rem;font-style:italic;}
+  .tile-bullets li.philosophy .ph{font-style:normal;color:var(--accent-deep);font-weight:600;}
 
-  .entry .body > div{margin-bottom:1.6rem;}
-  .entry .body .label{
-    font-family:var(--display);font-weight:600;font-size:1.15rem;letter-spacing:-.01em;
-    color:var(--accent-deep);margin-bottom:.5rem;
-  }
-  .entry .body p{margin:0;line-height:1.62;}
+  /* ---------- project cards ---------- */
+  .proj-card{background:var(--card);border:1px solid var(--rule);border-radius:14px;margin-bottom:1.4rem;overflow:hidden;}
+  .proj-card.featured{border-color:rgba(121,134,255,.35);}
+  .proj-header{padding:clamp(1.6rem,2.8vw,2.2rem) clamp(1.8rem,3vw,2.4rem);border-bottom:1px solid var(--rule);}
+  .proj-card.featured .proj-header{background:linear-gradient(155deg,#1e2450 0%,#191e47 55%,var(--card) 100%);}
+  .proj-idx-row{display:flex;align-items:center;gap:.75rem;margin-bottom:.9rem;font-family:var(--mono);font-size:.82rem;color:var(--accent);}
+  .proj-status{color:var(--accent-deep);background:var(--accent-soft);border-radius:999px;padding:.12rem .65rem;font-size:.68rem;}
+  .proj-title{font-family:var(--display);font-weight:700;font-size:clamp(1.8rem,1.2rem + 2vw,2.7rem);line-height:1.02;letter-spacing:-.025em;margin:0 0 .45rem;}
+  .proj-tagline{font-style:italic;color:var(--ink-soft);font-size:clamp(1rem,.9rem + .4vw,1.18rem);margin:0 0 1.1rem;}
+  .proj-stack{display:flex;flex-wrap:wrap;gap:.4rem;}
+  .proj-stack span{font-family:var(--mono);font-size:.72rem;color:var(--ink-soft);border:1px solid var(--rule);border-radius:6px;padding:.22rem .5rem;}
+  .proj-content{display:grid;grid-template-columns:1fr 1.55fr;gap:clamp(1.4rem,3vw,2.8rem);padding:clamp(1.6rem,2.5vw,2rem) clamp(1.8rem,3vw,2.4rem);border-bottom:1px solid var(--rule);}
+  .proj-label{font-family:var(--display);font-weight:600;font-size:1.08rem;letter-spacing:-.01em;color:var(--accent-deep);margin-bottom:.45rem;}
+  .proj-brief p{margin:0;line-height:1.65;color:var(--ink-soft);font-size:.97rem;}
+  .proj-build-bullets{margin:.2rem 0 0;padding:0;list-style:none;font-size:.95rem;line-height:1.56;color:var(--ink-soft);}
+  .proj-build-bullets li{padding-left:1.1rem;position:relative;margin-bottom:.4rem;}
+  .proj-build-bullets li::before{content:"·";position:absolute;left:0;color:var(--accent);font-weight:700;font-size:1.1rem;line-height:1.4;}
+  .proj-stats{display:flex;flex-wrap:wrap;gap:.55rem;padding:1rem clamp(1.8rem,3vw,2.4rem);border-bottom:1px solid var(--rule);background:rgba(255,255,255,.025);}
+  .proj-stat{display:flex;flex-direction:column;padding:.5rem .9rem;background:var(--card);border:1px solid var(--rule);border-radius:8px;}
+  .proj-stat .fig{font-family:var(--display);font-weight:700;font-size:1.22rem;line-height:1;letter-spacing:-.02em;color:var(--ink);}
+  .proj-stat .cap{font-family:var(--mono);font-size:.62rem;color:var(--ink-faint);margin-top:.26rem;}
+  .proj-actions{display:flex;align-items:center;gap:1.2rem;padding:1rem clamp(1.8rem,3vw,2.4rem);}
+  .btn-primary{display:inline-flex;align-items:center;gap:.4rem;background:var(--accent);color:#fff;font-family:var(--mono);font-size:.82rem;letter-spacing:.01em;text-decoration:none;border-radius:8px;padding:.5rem 1.1rem;transition:background .25s,transform .2s;}
+  .btn-primary:hover{background:var(--accent-deep);transform:translateY(-1px);}
+  .btn-muted{font-family:var(--mono);font-size:.82rem;text-decoration:none;color:var(--ink-faint);border-bottom:1px solid var(--rule);padding-bottom:.15rem;transition:opacity .25s;}
+  .btn-muted:hover{opacity:.62;}
 
-  .metrics{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin:1.9rem 0 1.6rem;}
-  .metrics div{padding:1rem .6rem 1rem .9rem;border-left:1px solid var(--rule);}
-  .metrics div:first-child{border-left:0;padding-left:0;}
-  .metrics .fig{font-family:var(--display);font-weight:700;font-size:clamp(1.4rem,1rem + 1.2vw,2rem);line-height:1;letter-spacing:-.02em;}
-  .metrics .cap{font-family:var(--mono);font-size:.66rem;color:var(--ink-faint);margin-top:.5rem;}
-
-  .entry .actions{display:flex;gap:1.4rem;flex-wrap:wrap;margin-top:.4rem;}
-  .entry .actions a{
-    font-family:var(--mono);font-size:.82rem;text-decoration:none;color:var(--accent);
-    border-bottom:2px solid var(--accent);padding-bottom:.18rem;transition:opacity .25s;
-  }
-  .entry .actions a:hover{opacity:.62;}
-  .entry .actions a.muted{color:var(--ink-faint);border-color:var(--rule);}
+  /* ---------- tech stack grid ---------- */
+  .tech-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}
+  .tech-cat{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:1.3rem 1.6rem;}
+  .tech-cat-label{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:.9rem;font-weight:500;}
+  .tech-items{display:flex;flex-wrap:wrap;gap:.38rem;}
+  .tech-items span{font-family:var(--mono);font-size:.78rem;color:var(--ink-soft);background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:.24rem .52rem;}
+  .tech-items span.hi{color:var(--accent-deep);background:var(--accent-soft);border-color:rgba(121,134,255,.3);}
 
   /* ---------- footer ---------- */
-  footer{border-top:1px solid var(--ink);padding:clamp(2.8rem,6vw,4.5rem) 0 3rem;margin-top:1rem;}
-  footer .big{
-    font-family:var(--display);font-weight:700;font-size:clamp(1.9rem,1rem + 4vw,3.4rem);
-    line-height:1.04;letter-spacing:-.03em;margin:0 0 1.8rem;max-width:20ch;
-  }
-  footer .big a{color:var(--accent);text-decoration:none;border-bottom:3px solid transparent;transition:border-color .3s;}
-  footer .big a:hover{border-color:var(--accent);}
+  footer{border-top:1px solid var(--rule);padding:clamp(1.6rem,3vw,2.2rem) 0;margin-top:1rem;}
   .foot-row{
     display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;
     font-family:var(--mono);font-size:.76rem;color:var(--ink-soft);
@@ -188,13 +184,13 @@
   /* ---------- reveal ---------- */
   html.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);}
   html.js .reveal.in{opacity:1;transform:none;}
-  html.js .hero .kicker,html.js .hero h1,html.js .hero .tagline,html.js .hero .links,html.js .hero .stack{
+  html.js .hero .kicker,html.js .hero h1,html.js .hero .hero-meta,html.js .hero .tagline,html.js .hero .links{
     opacity:0;transform:translateY(26px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards;
   }
   html.js .hero h1{animation-delay:.1s;}
-  html.js .hero .tagline{animation-delay:.22s;}
-  html.js .hero .links{animation-delay:.34s;}
-  html.js .hero .stack{animation-delay:.44s;}
+  html.js .hero .hero-meta{animation-delay:.18s;}
+  html.js .hero .tagline{animation-delay:.26s;}
+  html.js .hero .links{animation-delay:.36s;}
   @keyframes rise{to{opacity:1;transform:none;}}
   @media (prefers-reduced-motion:reduce){
     html.js .reveal{opacity:1;transform:none;transition:none;}
@@ -203,9 +199,8 @@
 
   /* ---------- responsive ---------- */
   @media (max-width:720px){
-    .entry{grid-template-columns:1fr;gap:1.2rem;}
-    .metrics{grid-template-columns:repeat(2,1fr);}
-    .metrics div:nth-child(3){border-left:0;padding-left:0;}
+    .proj-content{grid-template-columns:1fr;}
+    .tech-grid{grid-template-columns:repeat(2,1fr);}
     .hero .tagline{max-width:none;}
     .masthead .wrap .hide-sm{display:none;}
   }
@@ -227,41 +222,109 @@
     <section class="hero">
       <p class="kicker">Hello, I'm</p>
       <h1>Daniel Rim</h1>
+      <div class="hero-meta">
+        <span class="otw-pill">Open to work</span>
+      </div>
       <p class="tagline">Analytics Engineer / Data Engineer</p>
       <nav class="links">
         <a href="#experience"><span class="mk">&rarr;</span> Experience</a>
-        <a href="#work"><span class="mk">&rarr;</span> Selected Work</a>
+        <a href="#stack"><span class="mk">&rarr;</span> Stack</a>
+        <a href="#work"><span class="mk">&rarr;</span> Projects</a>
         <a href="https://www.linkedin.com/in/daniel-rim" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://github.com/drim1561" target="_blank" rel="noopener">GitHub</a>
         <a href="mailto:drim1561@gmail.com">Email</a>
       </nav>
-      <div class="stack" aria-label="Core stack">
-        <span class="k">SQL</span><span class="k">dbt</span><span class="k">Snowflake</span><span class="k">BigQuery</span>
-        <span>Python</span><span>LookML</span><span>Looker</span><span>Tableau</span>
-        <span>dbt Cloud</span><span>CI/CD</span><span>data quality</span><span>Git</span><span>Claude Code</span>
+    </section>
+
+    <!-- STACK -->
+    <section class="block" id="stack">
+      <div class="sec-head"><span class="no">01</span><h2 class="sec-title">Stack</h2><span class="ln"></span></div>
+      <div class="tech-grid">
+
+        <div class="tech-cat reveal">
+          <div class="tech-cat-label">Languages</div>
+          <div class="tech-items">
+            <span class="hi">SQL</span><span class="hi">Python</span><span class="hi">LookML</span>
+          </div>
+        </div>
+
+        <div class="tech-cat reveal">
+          <div class="tech-cat-label">Data Modeling</div>
+          <div class="tech-items">
+            <span class="hi">dbt</span><span class="hi">dbt Cloud</span><span>Dataform</span>
+          </div>
+        </div>
+
+        <div class="tech-cat reveal">
+          <div class="tech-cat-label">Warehouses</div>
+          <div class="tech-items">
+            <span class="hi">Snowflake</span><span class="hi">BigQuery</span>
+          </div>
+        </div>
+
+        <div class="tech-cat reveal">
+          <div class="tech-cat-label">BI &amp; Visualization</div>
+          <div class="tech-items">
+            <span class="hi">Looker</span><span>Tableau</span><span>Looker Studio</span>
+          </div>
+        </div>
+
+        <div class="tech-cat reveal">
+          <div class="tech-cat-label">Ingestion &amp; Sources</div>
+          <div class="tech-items">
+            <span>Segment</span><span>Stitch</span><span>dlt</span><span>Salesforce</span><span>Google Analytics</span>
+          </div>
+        </div>
+
+        <div class="tech-cat reveal">
+          <div class="tech-cat-label">AI &amp; Dev</div>
+          <div class="tech-items">
+            <span class="hi">Claude API</span><span>Claude Code</span><span>Git</span><span>CI/CD</span><span>dbt tests</span>
+          </div>
+        </div>
+
       </div>
     </section>
 
     <!-- EXPERIENCE -->
     <section class="block" id="experience">
-      <div class="sec-head"><span class="no">01</span><h2 class="sec-title">Experience</h2><span class="ln"></span></div>
+      <div class="sec-head"><span class="no">02</span><h2 class="sec-title">Experience</h2><span class="ln"></span></div>
       <div class="tiles">
 
         <article class="tile reveal">
+          <div class="tile-header">
+            <img src="img/discovery-education.png.jpg" alt="Discovery Education" class="tile-logo">
+            <div class="tile-co">Discovery Education</div>
+          </div>
           <div class="tile-role">Data Analytics Engineer</div>
-          <div class="tile-co"><span class="badge"></span> Discovery Education</div>
           <div class="tile-dates">Feb 2022 - Apr 2026</div>
-          <p class="tile-desc">Built and maintained a large body of dbt models on the analytics team, and owned the data quality of the datasets I shipped. Folded dozens of sources into governed datasets and ran a monitoring and request queue that kept partner-facing metrics trustworthy.</p>
+          <ul class="tile-bullets">
+            <li>Owned the CEP analytics layer end to end, the data infrastructure behind 35+ partner organizations</li>
+            <li>Folded messy, multi-source data into governed Snowflake datasets where partner renewal and revenue decisions depended on accuracy</li>
+            <li>Built and maintained dbt models across staging, intermediate, and mart layers with full test coverage</li>
+            <li>Ran data quality monitoring, alerting, and a partner request queue that caught issues before they reached clients</li>
+            <li>Contributed to the company's first Conversational Analytics data agent in Looker</li>
+            <li class="philosophy"><span class="ph">Philosophy:</span> model it once, govern it well, let the data speak for itself</li>
+          </ul>
           <div class="tile-tags">
             <span>dbt</span><span>dbt Cloud</span><span>Snowflake</span><span>LookML</span><span>Looker</span><span>Segment</span><span>Salesforce</span><span>Data quality</span>
           </div>
         </article>
 
         <article class="tile reveal">
+          <div class="tile-header">
+            <img src="img/silverback-strategies.png.png" alt="Silverback Strategies" class="tile-logo">
+            <div class="tile-co">Silverback Strategies</div>
+          </div>
           <div class="tile-role">Analytics Account Manager</div>
-          <div class="tile-co"><span class="badge"></span> Silverback Strategies</div>
           <div class="tile-dates">Aug 2019 - Feb 2022</div>
-          <p class="tile-desc">Built BigQuery ELT pipelines in Dataform and end-to-end event tracking that tied marketing performance back to Salesforce CRM. Owned client-facing reporting and attribution models, turning scattered agency data into reusable, BI-ready datasets across accounts.</p>
+          <ul class="tile-bullets">
+            <li>Built ELT pipelines in Dataform + BigQuery tying marketing spend to Salesforce CRM</li>
+            <li>Designed end-to-end event tracking from web behavior through paid and organic attribution</li>
+            <li>Owned client-facing dashboards and attribution models across digital marketing accounts</li>
+            <li>Turned scattered agency data into reusable, BI-ready datasets</li>
+            <li class="philosophy"><span class="ph">Philosophy:</span> connect every campaign back to pipeline, not just clicks</li>
+          </ul>
           <div class="tile-tags">
             <span>BigQuery</span><span>Dataform</span><span>ELT</span><span>Salesforce</span><span>Google Analytics</span><span>Attribution</span>
           </div>
@@ -272,69 +335,80 @@
 
     <!-- SELECTED WORK -->
     <section class="block" id="work">
-      <div class="sec-head"><span class="no">02</span><h2 class="sec-title">Selected Work</h2><span class="ln"></span></div>
+      <div class="sec-head"><span class="no">03</span><h2 class="sec-title">Projects</h2><span class="ln"></span></div>
 
       <!-- Project 01 -->
-      <article class="entry reveal">
-        <div class="left">
-          <div class="idx">Case Study 01 <span class="status">In progress &middot; open-sourcing soon</span></div>
-          <h3>Job-Market Intelligence</h3>
-          <p class="tagline">A streaming pipeline that turns scattered job postings into a clean market view.</p>
-          <div class="meta-tags">
+      <article class="proj-card featured reveal">
+        <div class="proj-header">
+          <div class="proj-idx-row">Case Study 01 <span class="proj-status">In progress &middot; open-sourcing soon</span></div>
+          <h3 class="proj-title">Job-Market Intelligence</h3>
+          <p class="proj-tagline">A streaming pipeline that turns scattered job postings into a clean market view.</p>
+          <div class="proj-stack">
             <span>Personal / OSS</span><span>Python</span><span>Snowflake</span><span>dbt</span><span>Dagster</span><span>Redpanda</span><span>dlt</span><span>Claude API</span><span>scikit-learn</span><span>Streamlit</span>
           </div>
         </div>
-        <div class="body">
-          <div>
-            <div class="label">Brief</div>
+        <div class="proj-content">
+          <div class="proj-brief">
+            <div class="proj-label">Brief</div>
             <p>Regular job boards give you a shallow feed off a few filters. I wanted real, per-posting insight in one place: a normalized salary lifted out of messy text, the tools a role actually leans on, how long it has been open, and how closely it fits a given background.</p>
           </div>
           <div>
-            <div class="label">Build</div>
-            <p>Postings stream in from Adzuna, USAJobs, and ATS board APIs (Greenhouse, Lever, Ashby) through a Redpanda topic and dlt into Snowflake, where dbt handles cross-source entity resolution, posting-lifecycle tracking, and tested marts. Claude does the language work (skill and salary extraction, fit-scoring, a daily digest, even NL to SQL), while a scikit-learn model predicts ghost jobs and time-to-close from the pipeline's own lifecycle labels. It serves a public Evidence.dev market report and a self-serve Streamlit app, all orchestrated by Dagster. I am open-sourcing it so other Analytics and Data Engineers can use it for their own search.</p>
+            <div class="proj-label">Build</div>
+            <ul class="proj-build-bullets">
+              <li>Postings stream from Adzuna, USAJobs, and ATS APIs (Greenhouse, Lever, Ashby) via Redpanda &rarr; dlt &rarr; Snowflake</li>
+              <li>dbt handles entity resolution, posting-lifecycle tracking, and tested mart layers</li>
+              <li>Claude extracts skills and salary, scores fit, generates a daily digest, and handles NL to SQL</li>
+              <li>scikit-learn model predicts ghost jobs and time-to-close from the pipeline's own lifecycle labels</li>
+              <li>Serves a public Evidence.dev market report and Streamlit app, orchestrated by Dagster</li>
+              <li>Open-sourcing for other Analytics and Data Engineers to use for their own search</li>
+            </ul>
           </div>
-          <div class="metrics">
-            <div><div class="fig">5+</div><div class="cap">live job sources</div></div>
-            <div><div class="fig">Redpanda</div><div class="cap">streaming ingest</div></div>
-            <div><div class="fig">Claude</div><div class="cap">extract + score</div></div>
-            <div><div class="fig">scikit-learn</div><div class="cap">ghost-job model</div></div>
-          </div>
-          <div class="actions">
-            <a href="https://github.com/drim1561/job-market-intel" target="_blank" rel="noopener">Repo &rarr;</a>
-            <a class="muted" href="#">Write-up soon</a>
-          </div>
+        </div>
+        <div class="proj-stats">
+          <div class="proj-stat"><span class="fig">5+</span><span class="cap">live job sources</span></div>
+          <div class="proj-stat"><span class="fig">Redpanda</span><span class="cap">streaming ingest</span></div>
+          <div class="proj-stat"><span class="fig">Claude</span><span class="cap">extract + score</span></div>
+          <div class="proj-stat"><span class="fig">scikit-learn</span><span class="cap">ghost-job model</span></div>
+        </div>
+        <div class="proj-actions">
+          <a href="https://github.com/drim1561/job-market-intel" target="_blank" rel="noopener" class="btn-primary">View Repo &rarr;</a>
+          <a href="#" class="btn-muted">Write-up soon</a>
         </div>
       </article>
 
       <!-- Project 02 -->
-      <article class="entry reveal">
-        <div class="left">
-          <div class="idx">Case Study 02</div>
-          <h3>Customer Health Score</h3>
-          <p class="tagline">A 0 to 100 account health score, built end to end in dbt and Snowflake.</p>
-          <div class="meta-tags">
+      <article class="proj-card reveal">
+        <div class="proj-header">
+          <div class="proj-idx-row">Case Study 02</div>
+          <h3 class="proj-title">Customer Health Score</h3>
+          <p class="proj-tagline">A 0 to 100 account health score, built end to end in dbt and Snowflake.</p>
+          <div class="proj-stack">
             <span>Solo build</span><span>dbt</span><span>Snowflake</span><span>Window functions</span><span>CI/CD</span>
           </div>
         </div>
-        <div class="body">
-          <div>
-            <div class="label">Brief</div>
+        <div class="proj-content">
+          <div class="proj-brief">
+            <div class="proj-label">Brief</div>
             <p>Turn raw product and account activity into a single, trustworthy score that surfaces which accounts are quietly at risk, instead of a flat threshold that treats every account the same.</p>
           </div>
           <div>
-            <div class="label">Build</div>
-            <p>A 10-model dbt project across staging, intermediate, and mart layers, with a five-component weighted score and peer-relative benchmarking using window functions. A dbt Cloud CI/CD pipeline runs SQL linting and a full build on every pull request, and the staging layer resolves messy source data like duplicate submissions and out-of-range values.</p>
+            <div class="proj-label">Build</div>
+            <ul class="proj-build-bullets">
+              <li>10-model dbt project across staging, intermediate, and mart layers</li>
+              <li>Five-component weighted score with peer-relative benchmarking using window functions</li>
+              <li>Staging layer resolves messy source data: duplicate submissions and out-of-range values</li>
+              <li>dbt Cloud CI/CD runs SQL linting and a full build on every pull request</li>
+            </ul>
           </div>
-          <div class="metrics">
-            <div><div class="fig">10</div><div class="cap">dbt models</div></div>
-            <div><div class="fig">324</div><div class="cap">accounts scored</div></div>
-            <div><div class="fig">0-100</div><div class="cap">score range</div></div>
-            <div><div class="fig">5</div><div class="cap">weighted parts</div></div>
-          </div>
-          <div class="actions">
-            <a href="https://github.com/drim1561/customer_health_score_case_study" target="_blank" rel="noopener">Read the case study &rarr;</a>
-            <a class="muted" href="https://github.com/drim1561/customer_health_score_case_study" target="_blank" rel="noopener">Code</a>
-          </div>
+        </div>
+        <div class="proj-stats">
+          <div class="proj-stat"><span class="fig">10</span><span class="cap">dbt models</span></div>
+          <div class="proj-stat"><span class="fig">324</span><span class="cap">accounts scored</span></div>
+          <div class="proj-stat"><span class="fig">0&ndash;100</span><span class="cap">score range</span></div>
+          <div class="proj-stat"><span class="fig">5</span><span class="cap">weighted parts</span></div>
+        </div>
+        <div class="proj-actions">
+          <a href="https://github.com/drim1561/customer-health-score" target="_blank" rel="noopener" class="btn-primary">View Repo &rarr;</a>
         </div>
       </article>
     </section>
@@ -344,7 +418,6 @@
   <!-- FOOTER -->
   <footer>
     <div class="wrap">
-      <p class="big">Let&rsquo;s talk data. <a href="mailto:drim1561@gmail.com">drim1561@gmail.com</a></p>
       <div class="foot-row">
         <span>Daniel Rim &middot; Analytics Engineer / Data Engineer</span>
         <span>
