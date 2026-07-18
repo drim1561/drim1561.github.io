@@ -3,8 +3,14 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Daniel Rim — Analytics Engineer / Data Engineer</title>
+<title>Daniel Rim · Analytics Engineer / Data Engineer</title>
 <meta name="description" content="Daniel Rim, Analytics Engineer / Data Engineer. Trusted, well-modeled data in dbt, SQL, Snowflake, and BigQuery. Experience and selected work." />
+<meta property="og:title" content="Daniel Rim · Analytics Engineer / Data Engineer" />
+<meta property="og:description" content="Daniel Rim, Analytics Engineer / Data Engineer. Trusted, well-modeled data in dbt, SQL, Snowflake, and BigQuery. Experience and selected work." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://drim1561.github.io/" />
+<meta name="twitter:card" content="summary" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f0f14'/%3E%3Ctext x='32' y='43' font-family='IBM Plex Mono,monospace' font-size='28' font-weight='600' fill='%237986ff' text-anchor='middle'%3Edr%3C/text%3E%3C/svg%3E" />
 <script>document.documentElement.className = "js";</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -87,6 +93,7 @@
     max-width:30ch;margin:.8rem 0 0;
   }
   .hero .tagline b{color:var(--ink);font-weight:600;}
+  .hero .blurb{margin:.95rem 0 0;max-width:54ch;font-size:1.02rem;line-height:1.62;color:var(--ink-soft);}
   .links{margin-top:.65rem;display:flex;flex-wrap:wrap;gap:.7rem 1.6rem;font-family:var(--mono);font-size:.9rem;}
   .links a{
     text-decoration:none;color:var(--ink);position:relative;padding:.1rem 0;
@@ -158,6 +165,7 @@
   .proj-build-bullets{margin:.2rem 0 0;padding:0;list-style:none;font-size:.95rem;line-height:1.56;color:var(--ink-soft);}
   .proj-build-bullets li{padding-left:1.1rem;position:relative;margin-bottom:.4rem;}
   .proj-build-bullets li::before{content:"·";position:absolute;left:0;color:var(--accent);font-weight:700;font-size:1.1rem;line-height:1.4;}
+  .proj-notes{padding:1.1rem clamp(1.8rem,3vw,2.4rem) 1.3rem;border-bottom:1px solid var(--rule);}
   .proj-stats{display:flex;flex-wrap:wrap;gap:.55rem;padding:1rem clamp(1.8rem,3vw,2.4rem);border-bottom:1px solid var(--rule);background:rgba(255,255,255,.025);}
   .proj-stat{display:flex;flex-direction:column;padding:.5rem .9rem;background:var(--card);border:1px solid var(--rule);border-radius:8px;}
   .proj-stat .fig{font-family:var(--display);font-weight:700;font-size:1.22rem;line-height:1;letter-spacing:-.02em;color:var(--ink);}
@@ -167,6 +175,19 @@
   .btn-primary:hover{background:var(--accent-deep);transform:translateY(-1px);}
   .btn-muted{font-family:var(--mono);font-size:.82rem;text-decoration:none;color:var(--ink-faint);border-bottom:1px solid var(--rule);padding-bottom:.15rem;transition:opacity .25s;}
   .btn-muted:hover{opacity:.62;}
+
+  /* ---------- pipeline mini-map ---------- */
+  .pipe-map{border:1px solid var(--rule);border-radius:10px;overflow:hidden;margin-top:.2rem;}
+  .pipe-cols{display:grid;grid-template-columns:repeat(3,1fr);}
+  .pipe-col{padding:.9rem 1rem;border-left:1px solid var(--rule);}
+  .pipe-col:first-child{border-left:none;}
+  .pipe-col h4{margin:0 0 .3rem;font-family:var(--mono);font-size:.72rem;font-weight:500;color:var(--accent-deep);}
+  .pipe-col p{margin:0 0 .55rem;font-size:.8rem;line-height:1.45;color:var(--ink-soft);}
+  .pipe-chips{display:flex;flex-wrap:wrap;gap:.3rem;}
+  .pipe-chips span{font-family:var(--mono);font-size:.62rem;color:var(--ink-soft);border:1px solid var(--rule);border-radius:5px;padding:.14rem .4rem;}
+  .pipe-flow{border-top:1px solid var(--rule);padding:.65rem 1rem;font-family:var(--mono);font-size:.7rem;line-height:1.6;color:var(--ink-soft);background:rgba(255,255,255,.02);}
+  .pipe-flow b{color:var(--accent);font-weight:500;}
+  .pipe-invariant{border-top:1px solid var(--rule);padding:.55rem 1rem;font-family:var(--mono);font-size:.66rem;color:var(--ink-faint);}
 
   /* ---------- tech stack grid ---------- */
   .tech-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;}
@@ -189,13 +210,14 @@
   /* ---------- reveal ---------- */
   html.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);}
   html.js .reveal.in{opacity:1;transform:none;}
-  html.js .hero .kicker,html.js .hero h1,html.js .hero .hero-meta,html.js .hero .tagline,html.js .hero .links{
+  html.js .hero .kicker,html.js .hero h1,html.js .hero .hero-meta,html.js .hero .tagline,html.js .hero .blurb,html.js .hero .links{
     opacity:0;transform:translateY(26px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards;
   }
   html.js .hero h1{animation-delay:.1s;}
   html.js .hero .hero-meta{animation-delay:.18s;}
   html.js .hero .tagline{animation-delay:.26s;}
-  html.js .hero .links{animation-delay:.36s;}
+  html.js .hero .blurb{animation-delay:.34s;}
+  html.js .hero .links{animation-delay:.44s;}
   @keyframes rise{to{opacity:1;transform:none;}}
   @media (prefers-reduced-motion:reduce){
     html.js .reveal{opacity:1;transform:none;transition:none;}
@@ -210,6 +232,9 @@
     .proj-sidebar{border-left:none;border-top:1px solid var(--rule);}
     .proj-content{grid-template-columns:1fr;}
     .tech-grid{grid-template-columns:repeat(2,1fr);}
+    .pipe-cols{grid-template-columns:1fr;}
+    .pipe-col{border-left:none;border-top:1px solid var(--rule);}
+    .pipe-col:first-child{border-top:none;}
     .hero .tagline{max-width:none;}
     .masthead .wrap .hide-sm{display:none;}
   }
@@ -235,10 +260,12 @@
         <span class="otw-pill">Open to work</span>
       </div>
       <p class="tagline">Analytics Engineer / Data Engineer</p>
+      <p class="blurb">I'm an analytics engineer in the DC area with 6+ years turning raw, multi-source data into governed models teams can trust. Most recently at Discovery Education I owned the analytics behind 35+ corporate education partnerships: Salesforce and product events in, the dashboards behind renewal and revenue decisions out. I like building the layer everyone else's numbers quietly depend on: modeled once, tested, documented.</p>
       <nav class="links">
         <a href="#experience"><span class="mk">&rarr;</span> Experience</a>
         <a href="#stack"><span class="mk">&rarr;</span> Stack</a>
         <a href="#work"><span class="mk">&rarr;</span> Projects</a>
+        <a href="Daniel_Rim_Resume.pdf" download>R&eacute;sum&eacute; (PDF)</a>
         <a href="https://www.linkedin.com/in/daniel-rim" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://github.com/drim1561" target="_blank" rel="noopener">GitHub</a>
         <a href="mailto:drim1561@gmail.com">Email</a>
@@ -366,7 +393,7 @@
       <article class="proj-card featured reveal">
         <div class="proj-main">
           <div class="proj-header">
-            <div class="proj-idx-row">Case Study 01 <span class="proj-status">In progress &middot; open-sourcing soon</span></div>
+            <div class="proj-idx-row">Case Study 01 <span class="proj-status">Open source &middot; in progress</span></div>
             <h3 class="proj-title">Job-Market Intelligence</h3>
             <p class="proj-tagline">A streaming pipeline that turns scattered job postings into a clean market view.</p>
           </div>
@@ -379,23 +406,29 @@
               <div class="proj-label">Build</div>
               <ul class="proj-build-bullets">
                 <li>Postings stream from Adzuna, USAJobs, and ATS APIs (Greenhouse, Lever, Ashby) via Redpanda &rarr; dlt &rarr; Snowflake</li>
-                <li>dbt handles entity resolution, posting-lifecycle tracking, and tested mart layers</li>
-                <li>Claude extracts skills and salary, scores fit, generates a daily digest, and handles NL to SQL</li>
-                <li>scikit-learn model predicts ghost jobs and time-to-close from the pipeline's own lifecycle labels</li>
-                <li>Serves a public Evidence.dev market report and Streamlit app, orchestrated by Dagster</li>
-                <li>Open-sourcing for other Analytics and Data Engineers to use for their own search</li>
+                <li>Tested dbt models handle cross-source entity resolution, posting-lifecycle tracking, and analytics marts across 1,000+ postings</li>
+                <li>Claude API extracts skills and salary from free text and scores each role 0-100 against a candidate profile, rate-limited and cached</li>
+                <li>Dagster orchestrates the five-stage run end to end; an Evidence.dev market report reads the tested marts</li>
+                <li>Terraform provisions the Snowflake infra, including a credit-cap cost monitor</li>
+                <li>Roadmap: a ghost-job / time-to-close predictor and a paste-your-resume self-serve app (planned)</li>
               </ul>
             </div>
           </div>
+          <div class="proj-notes">
+            <div class="proj-label">Design notes</div>
+            <ul class="proj-build-bullets">
+              <li>Cost-aware by design: an XS warehouse, per-step caching, and a Terraform credit-cap monitor</li>
+              <li>The same role posted across boards collapses to one posting, with first-seen / last-seen lifecycle and repost counting</li>
+            </ul>
+          </div>
           <div class="proj-stats">
             <div class="proj-stat"><span class="fig">5+</span><span class="cap">live job sources</span></div>
-            <div class="proj-stat"><span class="fig">Redpanda</span><span class="cap">streaming ingest</span></div>
-            <div class="proj-stat"><span class="fig">Claude</span><span class="cap">extract + score</span></div>
-            <div class="proj-stat"><span class="fig">scikit-learn</span><span class="cap">ghost-job model</span></div>
+            <div class="proj-stat"><span class="fig">1,000+</span><span class="cap">postings modeled</span></div>
+            <div class="proj-stat"><span class="fig">Claude</span><span class="cap">extract + fit-score</span></div>
+            <div class="proj-stat"><span class="fig">Dagster</span><span class="cap">5-stage orchestration</span></div>
           </div>
           <div class="proj-actions">
-            <a href="https://github.com/drim1561/job-market-intel" target="_blank" rel="noopener" class="btn-primary">View Repo &rarr;</a>
-            <a href="#" class="btn-muted">Write-up soon</a>
+            <a href="https://github.com/drim1561/job-market-intel" target="_blank" rel="noopener" class="btn-primary">View on GitHub &rarr;</a>
           </div>
         </div>
         <div class="proj-sidebar">
@@ -408,8 +441,8 @@
             <span>Redpanda</span>
             <span>dlt</span>
             <span>Claude API</span>
-            <span>scikit-learn</span>
-            <span>Streamlit</span>
+            <span>Terraform</span>
+            <span>Evidence.dev</span>
           </div>
         </div>
       </article>
@@ -418,7 +451,79 @@
       <article class="proj-card reveal">
         <div class="proj-main">
           <div class="proj-header">
-            <div class="proj-idx-row">Case Study 02</div>
+            <div class="proj-idx-row">Case Study 02 <span class="proj-status">In daily use</span></div>
+            <h3 class="proj-title">The Pipeline</h3>
+            <p class="proj-tagline">Agentic job-search automation built on Claude Code, running a live search end to end.</p>
+          </div>
+          <div class="proj-content">
+            <div class="proj-brief">
+              <div class="proj-label">Brief</div>
+              <p>A job search is a small operations problem: leads, tailored documents, follow-ups, interview prep, and one tracker that has to stay correct. This system runs mine daily, deliberately splitting the work between LLM judgment and deterministic Python.</p>
+            </div>
+            <div>
+              <div class="proj-label">Build</div>
+              <ul class="proj-build-bullets">
+                <li>Six custom skills run the workflow: scaffold applications, record submissions, triage the inbox via Gmail MCP, prep interviews, log debriefs, review performance</li>
+                <li>Four subagents (QA reviewer, JD fit-screener, company research, tracker audit) each run one bounded task in a fresh context</li>
+                <li>Atomic Python writers are the only thing allowed to touch the Excel tracker, with a stage-downgrade guard</li>
+                <li>Lifecycle hooks rebuild an HTML dashboard after every session and deploy a sanitized public demo to GitHub Pages</li>
+                <li>Human-in-the-loop by design: a review gate sits before anything is sent</li>
+              </ul>
+            </div>
+          </div>
+          <div class="proj-notes">
+            <div class="proj-label">Architecture</div>
+            <div class="pipe-map">
+              <div class="pipe-cols">
+                <div class="pipe-col">
+                  <h4>Skills &middot; 6</h4>
+                  <p>Procedural workflows, loaded only when invoked</p>
+                  <div class="pipe-chips"><span>/new-application</span><span>/triage-inbox</span><span>/log-interview</span></div>
+                </div>
+                <div class="pipe-col">
+                  <h4>Subagents &middot; 4</h4>
+                  <p>Fresh-context specialists, one bounded task each</p>
+                  <div class="pipe-chips"><span>application-reviewer</span><span>job-fit-screener</span></div>
+                </div>
+                <div class="pipe-col">
+                  <h4>Scripts + hooks</h4>
+                  <p>Deterministic Python, zero LLM tokens</p>
+                  <div class="pipe-chips"><span>update_pipeline.py</span><span>update_artifact.py</span></div>
+                </div>
+              </div>
+              <div class="pipe-flow">session starts <b>&rarr;</b> briefing from the tracker <b>&rarr;</b> work: skills + subagents <b>&rarr;</b> stop hook rebuilds the dashboard <b>&rarr;</b> deploys the public demo</div>
+              <div class="pipe-invariant">invariants: only atomic scripts write the tracker &middot; nothing sends without human review</div>
+            </div>
+          </div>
+          <div class="proj-stats">
+            <div class="proj-stat"><span class="fig">6</span><span class="cap">custom skills</span></div>
+            <div class="proj-stat"><span class="fig">4</span><span class="cap">subagents</span></div>
+            <div class="proj-stat"><span class="fig">5</span><span class="cap">lifecycle hooks</span></div>
+            <div class="proj-stat"><span class="fig">MCP</span><span class="cap">Gmail + Calendar</span></div>
+          </div>
+          <div class="proj-actions">
+            <a href="the-pipeline-how-it-works.html" class="btn-primary">How it works &rarr;</a>
+            <a href="https://github.com/drim1561/the-pipeline" target="_blank" rel="noopener" class="btn-muted">View on GitHub</a>
+          </div>
+        </div>
+        <div class="proj-sidebar">
+          <div class="proj-stack">
+            <span>Personal / in daily use</span>
+            <span>Claude Code</span>
+            <span>Python</span>
+            <span>MCP</span>
+            <span>Gmail</span>
+            <span>Google Calendar</span>
+            <span>GitHub Pages</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 03 -->
+      <article class="proj-card reveal">
+        <div class="proj-main">
+          <div class="proj-header">
+            <div class="proj-idx-row">Case Study 03</div>
             <h3 class="proj-title">Customer Health Score</h3>
             <p class="proj-tagline">A 0 to 100 account health score, built end to end in dbt and Snowflake.</p>
           </div>
@@ -437,6 +542,13 @@
               </ul>
             </div>
           </div>
+          <div class="proj-notes">
+            <div class="proj-label">Design notes</div>
+            <ul class="proj-build-bullets">
+              <li>Scores are MAU-normalized so a 50-seat school and a 5,000-seat university are scored on the same basis</li>
+              <li>New accounts default to a neutral 70 rather than 0 or 100: no evidence should mean no penalty</li>
+            </ul>
+          </div>
           <div class="proj-stats">
             <div class="proj-stat"><span class="fig">10</span><span class="cap">dbt models</span></div>
             <div class="proj-stat"><span class="fig">324</span><span class="cap">accounts scored</span></div>
@@ -444,7 +556,7 @@
             <div class="proj-stat"><span class="fig">5</span><span class="cap">weighted parts</span></div>
           </div>
           <div class="proj-actions">
-            <a href="https://github.com/drim1561/customer-health-score" target="_blank" rel="noopener" class="btn-primary">View Repo &rarr;</a>
+            <a href="https://github.com/drim1561/customer_health_score_case_study" target="_blank" rel="noopener" class="btn-primary">View on GitHub &rarr;</a>
           </div>
         </div>
         <div class="proj-sidebar">
@@ -467,6 +579,7 @@
       <div class="foot-row">
         <span>Daniel Rim &middot; Analytics Engineer / Data Engineer</span>
         <span>
+          <a href="Daniel_Rim_Resume.pdf" download>R&eacute;sum&eacute;</a> &nbsp;&middot;&nbsp;
           <a href="https://www.linkedin.com/in/daniel-rim" target="_blank" rel="noopener">LinkedIn</a> &nbsp;&middot;&nbsp;
           <a href="https://github.com/drim1561" target="_blank" rel="noopener">GitHub</a> &nbsp;&middot;&nbsp;
           <a href="mailto:drim1561@gmail.com">Email</a>
